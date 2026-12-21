@@ -22,3 +22,7 @@ Include a concise title, environment and version, minimal reproduction steps, ex
 ## A reviewable pull request
 
 Keep one change per pull request. Explain the problem and approach, link the related issue, note compatibility or migration impact, and list the checks you ran (or explain why you could not run them). Respond to review feedback and update the description if the scope changes.
+
+## Field guides
+
+- [Accessibility review field guide](accessibility-review.md): a preliminary pass for finding and reporting barriers in web projects.
