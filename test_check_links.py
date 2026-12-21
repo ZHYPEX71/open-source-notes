@@ -21,6 +21,15 @@ class LinkCheckerTests(unittest.TestCase):
             self.assertTrue(any("missing heading" in item for item in problems))
             self.assertTrue(any("missing file" in item for item in problems))
 
+    def test_exclude_generated_documentation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "generated").mkdir()
+            (root / "generated" / "index.md").write_text("[built](index.html)\n", encoding="utf-8")
+            (root / "README.md").write_text("# Home\n", encoding="utf-8")
+            problems, count = check(root, ["generated/**"])
+            self.assertEqual((problems, count), ([], 1))
+
 
 if __name__ == "__main__":
     unittest.main()
