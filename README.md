@@ -11,6 +11,12 @@ python check_links.py .
 python -m unittest discover -p "test_*.py"
 ```
 
+For documentation with pages generated during a build, skip those source paths:
+
+```sh
+python check_links.py . --exclude 'redirects/**' --exclude 'generated/**'
+```
+
 The checker deliberately does not request external URLs or parse every Markdown extension. Contributions that add a focused test and fix a real missed case are welcome.
 
 ## A contribution checklist
