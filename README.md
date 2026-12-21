@@ -1,6 +1,17 @@
 # Open Source Notes
 
-Practical notes for making useful, reviewable contributions to open-source projects. This is a new project.
+Practical notes and a small tool for making useful, reviewable contributions to open-source projects.
+
+## Check documentation links
+
+`check_links.py` checks local file links and Markdown heading anchors. It uses only the Python standard library (Python 3.9 or newer), skips fenced code blocks and external URLs, and exits with status 1 when it finds a problem.
+
+```sh
+python check_links.py .
+python -m unittest discover -p "test_*.py"
+```
+
+The checker deliberately does not request external URLs or parse every Markdown extension. Contributions that add a focused test and fix a real missed case are welcome.
 
 ## A contribution checklist
 
